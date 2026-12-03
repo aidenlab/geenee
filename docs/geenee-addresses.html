@@ -229,13 +229,22 @@ h3 { font: 600 0.95rem var(--sans); margin: 2rem 0 0.25rem; }
 <div class="cmd"><pre data-cmd="room"></pre><button type="button" class="quiet">Copy</button>
 <p class="expect">The Join links and whether each Viewer is connected, or <code>410</code> if the Room has expired.</p></div>
 
+<h3>Go around geenee</h3>
+<div class="cmd"><pre data-cmd="around"></pre><button type="button" class="quiet">Copy</button>
+<p class="expect">Calls the <span class="jb">Juicebox</span> Upstream itself, with the Room id as its <code>mcp-session-id</code>, and loads a GM12878 Hi-C map from 4DN. The Viewer changes, but geenee never hears of it: no tab comes forward, and the call is not a use of the Room.</p></div>
+
 <h2 id="walk">A walk through every page</h2>
-<p>After a deploy, this covers everything a Guest or an Organizer can meet.</p>
+<p>After a deploy, this covers everything a Guest or an Organizer can meet. Do it once on a quiet afternoon too: each step shows one piece of geenee working on its own.</p>
 <ol class="steps">
   <li>Press <b>New Room</b>, or say “open geenee” in a Host connected to this Deployment and paste the Room id from the Card.</li>
+  <li>Run <a href="#terminal">Ask about a Room</a>. Each Viewer has a Join link, and <code>/connections</code> reads <code>false</code> for all three: no Viewer is in the Room yet.</li>
   <li>Open <a data-path="/r/{room}"></a> on a computer. All three tabs should load and their marks fill. “Get geenee” sits at the right of the tab bar, beside the version.</li>
-  <li>Open <a data-path="/?room={room}"></a>. It is the same Workspace without the Get geenee link.</li>
-  <li>Run <a href="#terminal">Drive a Viewer</a> with the Workspace open, and watch igv come forward.</li>
+  <li>Run <a href="#terminal">Ask about a Room</a> again. All three now read <code>true</code>: these are the marks on the tabs.</li>
+  <li>Open <a data-path="/?room={room}"></a> in a second window. It is the same Workspace without the Get geenee link, in the same Room.</li>
+  <li>Run <a href="#terminal">Drive a Viewer</a>, and watch igv come forward and go to MYC in both windows at once.</li>
+  <li>Open the <span class="igv">igv</span> Join link that <code>/viewers</code> gave, in a third window. It is igv alone, with no tabs, in the same Room. Run Drive a Viewer again with another gene, and all three windows follow.</li>
+  <li>Run <a href="#terminal">Go around geenee</a>. Juicebox loads the map in both Workspaces, but neither brings its tab forward: only a call through geenee does that.</li>
+  <li>Close every window, and after a moment run <a href="#terminal">Ask about a Room</a> once more. The marks are back to <code>false</code>, and the Room lives on for a day.</li>
   <li>Open the Room link on a phone, or scan the Card’s QR code. It should go on to the Hand-off, whose “Get geenee…” link reaches the install page and whose email ends with the install address.</li>
   <li>Open <a data-path="/r/0000000000"></a>, and follow its Get geenee button.</li>
   <li>Open <a data-path="/versions"></a> to confirm which build is live.</li>
@@ -257,6 +266,10 @@ h3 { font: 600 0.95rem var(--sans); margin: 2rem 0 0.25rem; }
 
 <h2 id="tricks">Tricks worth knowing</h2>
 <ul>
+  <li><b>A geenee Room is a Room in every Upstream.</b> geenee hands each Upstream the same Room id: igv and Spacewalk take it as a <code>room</code> argument, Juicebox as the <code>mcp-session-id</code>. So an id from a Card drives each Viewer straight through its Upstream’s <code>/mcp</code>, as <a href="#terminal">Go around geenee</a> does.</li>
+  <li><b>Only geenee brings a tab forward.</b> As it forwards a call, geenee tells the Room’s Workspaces over <code>/ws</code> which Viewer it was for. A call made to an Upstream directly changes the Viewer in place, behind whatever tab is showing.</li>
+  <li><b>A Workspace that joins late catches up.</b> The Room keeps the last Viewer a call was for, and a Workspace that opens later comes up on that tab.</li>
+  <li><b>Any number of windows can share a Room.</b> Every Workspace and every bare Join link in it shows the same Viewers and follows every call, which is how a Guest and an Organizer see the same thing.</li>
   <li><b>See the phone flow on a computer.</b> In Chrome’s developer tools, turn on the device toolbar (⌘⇧M), choose a phone, and reload the Room link: it goes on to the Hand-off. A phone is told apart by touch and screen size, never by browser name.</li>
   <li><b>“Open here anyway”</b> on the Hand-off uses the <code>/?room=</code> link, because that link never hands over to the Hand-off.</li>
   <li><b>Keep a Room alive</b> by leaving its Workspace open in a visible tab: the <code>/connections</code> check every few seconds counts as a use.</li>
@@ -264,7 +277,7 @@ h3 { font: 600 0.95rem var(--sans); margin: 2rem 0 0.25rem; }
   <li><b>Local development</b> runs the Worker and the Workspace on <code>localhost:5173</code> (<code>npm run dev</code>) against the dev Upstreams. A Host on the internet cannot reach it without a tunnel; Claude Code on this machine can.</li>
 </ul>
 
-<p class="end">Written 10 November 2026 from the routes in <code>src/geenee.ts</code>, as of #75, which added <code>/install</code>. The words used here are defined in <code>GLOSSARY.md</code>; how the parts fit together is in <code>how-geenee-works.html</code>.</p>
+<p class="end">Written 10 November 2026 from the routes in <code>src/geenee.ts</code>, as of #75, which added <code>/install</code>. The walk and the tricks grew on 3 December 2026, after <code>juicebox-mcp</code>’s <code>juicebox-addresses.html</code>, from <code>src/servedTools.ts</code> and <code>src/workspaceChannel.ts</code>, and were checked against the dev Deployment. The words used here are defined in <code>GLOSSARY.md</code>; how the parts fit together is in <code>how-geenee-works.html</code>.</p>
 </main>
 
 <script>
@@ -290,6 +303,12 @@ h3 { font: 600 0.95rem var(--sans); margin: 2rem 0 0.25rem; }
     gene: (o, r) => call(o, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "igv_go_to_gene", arguments: { gene: "MYC", room: r } } }),
     tools: (o) => `${call(o, { jsonrpc: "2.0", id: 3, method: "tools/list" })} \\\n  | grep -o '"name":"[^"]*"'`,
     room: (o, r) => `curl -s "${o}/viewers?room=${r}"\ncurl -s "${o}/connections?room=${r}"`,
+    // The Juicebox Upstream takes the Room as the MCP session; prod geenee uses the prod Upstream, the others the dev one.
+    around: (o, r) => {
+      const upstream = `https://juicebox-view-mcp${o === ORIGINS.prod ? "" : "-dev"}.3dg.io`;
+      const map = "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/a98ca64a-861a-4a8c-92e9-586af457b1fb/4DNFI1UEG1HD.hic";
+      return `${call(upstream, { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "load_map", arguments: { url: map } } })} \\\n  -H 'mcp-session-id: ${r}'`;
+    },
   };
 
   function render() {
