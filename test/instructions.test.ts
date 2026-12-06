@@ -35,10 +35,11 @@ describe('the server instructions', () => {
     expect(instructions).toContain('juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}')
   })
 
-  it('load the subcompartment BED of an annotation in both igv and Juicebox', async () => {
+  it('load the subcompartment BED in both igv and Juicebox only as an accepted companion of the CNDB Spacewalk shows', async () => {
     const { instructions } = await geenee().initialize()
 
-    expect(instructions).toMatch(/subcompartment BED[^.]*goes to igv and Juicebox/)
+    expect(instructions).toMatch(/offer its companions in one line[^]*If accepted, its BED goes to igv and Juicebox\./)
+    expect(instructions).not.toMatch(/an annotation's subcompartment BED goes to/)
   })
 
   it('have igv and Juicebox follow the chromosome Spacewalk is on, with all they show, only while a companion of its ENCODE CNDB is shown', async () => {
