@@ -679,7 +679,9 @@ td.how { white-space: nowrap; }
 
 <p>The Workspace is told in step 3, alongside the call and not after it, so that the right Viewer is already in front while it redraws.</p>
 
-<p>Choosing the Viewer is the model’s work, since geenee cannot see the conversation. geenee’s server instructions tell the model what each Viewer is for, and what to do with a request that fits more than one, such as “zoom in”, or “go to MYC” while a Juicebox map is showing: use the Viewer the conversation last used that can do it, and ask only when none of those has been used. Spacewalk has no zoom or tracks, and its locus is only the chromosome of the ensemble group it shows, so most such requests fit igv and Juicebox only. A track named without a viewer goes to igv. One case links the Viewers: when Spacewalk shows the CNDB ensemble of an ENCODE physical-modeling annotation and igv or Juicebox shows one of its companions (the simulated contact map or the subcompartment BED), igv and Juicebox follow the chromosome Spacewalk is on, until Spacewalk loads another ensemble or no companion is shown.</p>
+<p>Choosing the Viewer is the model’s work, since geenee cannot see the conversation. geenee’s server instructions tell the model what each Viewer is for, and what to do with a request that fits more than one, such as “zoom in”, or “go to MYC” while a Juicebox map is showing: use the Viewer the conversation last used that can do it, and ask only when none of those has been used. Spacewalk has no zoom or tracks, and its locus is only the chromosome of the ensemble group it shows, so most such requests fit igv and Juicebox only. A track named without a Viewer goes to igv.</p>
+
+<p>One case links the Viewers: when Spacewalk shows the CNDB ensemble of an ENCODE physical-modeling annotation, a 3D model published with the contact map simulated from it and the subcompartment BED that drove it (its companions), and igv or Juicebox shows one of its companions, igv and Juicebox follow the chromosome Spacewalk is on, until Spacewalk loads another ensemble or no companion is shown.</p>
 
 <h2 id="differs">How a Juicebox or Spacewalk call differs</h2>
 

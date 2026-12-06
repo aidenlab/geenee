@@ -21,7 +21,7 @@ describe('the server instructions', () => {
     expect(instructions).toContain('ask which one is meant only when none of those has been used')
   })
 
-  it('send a 1D track named without a viewer to igv', async () => {
+  it('send a track named without a Viewer to igv', async () => {
     const { instructions } = await geenee().initialize()
 
     expect(instructions).toMatch(/track \(BED, bigWig, peaks\) named without a viewer goes to igv/)
@@ -46,7 +46,7 @@ describe('the server instructions', () => {
 
     expect(instructions).toMatch(/While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show/)
     expect(instructions).toContain('replica3_chr7: chr7')
-    expect(instructions).toContain('check it each turn')
+    expect(instructions).toContain("read Spacewalk's state each turn")
     expect(instructions).toContain('ends when Spacewalk loads another ensemble or no companion is shown')
   })
 
