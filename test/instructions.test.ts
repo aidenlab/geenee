@@ -21,6 +21,43 @@ describe('the server instructions', () => {
     expect(instructions).toContain('ask which one is meant only when none of those has been used')
   })
 
+  it('send a track named without a Viewer to igv', async () => {
+    const { instructions } = await geenee().initialize()
+
+    expect(instructions).toMatch(/track \(BED, bigWig, peaks\) named without a viewer goes to igv/)
+  })
+
+  it('offer, in one line, the companions of an ENCODE CNDB loaded alone, found live by its annotation', async () => {
+    const { instructions } = await geenee().initialize()
+
+    expect(instructions).toContain('physical-modeling annotation')
+    expect(instructions).toMatch(/CNDB loads alone, offer its companions in one line/)
+    expect(instructions).toContain('juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}')
+  })
+
+  it('load the subcompartment BED in both igv and Juicebox only as an accepted companion of the CNDB Spacewalk shows', async () => {
+    const { instructions } = await geenee().initialize()
+
+    expect(instructions).toMatch(/offer its companions in one line[^]*If accepted, its BED goes to igv and Juicebox\./)
+    expect(instructions).not.toMatch(/an annotation's subcompartment BED goes to/)
+  })
+
+  it('have igv and Juicebox follow the chromosome Spacewalk is on, with all they show, only while a companion of its ENCODE CNDB is shown', async () => {
+    const { instructions } = await geenee().initialize()
+
+    expect(instructions).toMatch(/While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show/)
+    expect(instructions).toContain('replica3_chr7: chr7')
+    expect(instructions).toContain("read Spacewalk's state each turn")
+    expect(instructions).toContain('ends when Spacewalk loads another ensemble or no companion is shown')
+  })
+
+  it('give Spacewalk a locus, the chromosome of its group, and no zoom or tracks', async () => {
+    const { instructions } = await geenee().initialize()
+
+    expect(instructions).not.toContain('They have no locus')
+    expect(instructions).toMatch(/spacewalk_[^]*no zoom or tracks; their locus is the chromosome of the group shown/)
+  })
+
   it('speak of three Viewers, never of two or both', async () => {
     const { instructions } = await geenee().initialize()
 
