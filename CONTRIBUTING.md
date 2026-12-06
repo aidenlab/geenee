@@ -10,6 +10,8 @@ geenee contains none of the tool sets. It is a Cloudflare Worker that **forwards
 - [How geenee works](docs/how-geenee-works.html): the parts, the wires between them, and what happens on a tool call.
 - [geenee's addresses](docs/geenee-addresses.html): every URL geenee serves, and every page a person meets.
 - [geenee's Deployments](docs/deployments.html) and [How geenee deploys](docs/how-geenee-deploys.html): prod and dev, releasing, rolling back.
+- [Trying geenee in Claude Code](docs/trying-geenee-in-claude-code.html): talk to local or dev geenee from Claude Code before a release.
+- [What an ensemble group is in a CNDB file](docs/cndb-ensemble-groups.html): how a CNDB group, one replica's model of one chromosome, differs from a `.sw` group, and why it carries Spacewalk's locus.
 - [`docs/adr/`](docs/adr/): the decisions that shape geenee. [`docs/research/`](docs/research/merging-igv-and-juicebox-mcp-servers.md): the research behind them.
 
 ## Run it locally

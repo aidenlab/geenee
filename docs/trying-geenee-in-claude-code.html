@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trying geenee in Claude Code before production</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* The visual language of how-geenee-works.html and geenee-addresses.html: one 38rem reading column, tables across the page. */
+:root {
+  --bg: #f5f6f4; --box: #ffffff; --fg: #1b1d1c; --muted: #636966; --rule: #cdd2ce;
+  --igv: #2a5f9e;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151716; --box: #1e2120; --fg: #e5e7e4; --muted: #9aa19c; --rule: #3b403d; --igv: #7fadea; color-scheme: dark; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 var(--serif); }
+.page {
+  max-width: 64rem; margin-inline: auto;
+  padding: 2.5rem max(16px, env(safe-area-inset-right, 0px)) 5rem max(16px, env(safe-area-inset-left, 0px));
+}
+.page :is(h1, h2, h3, p, ol, ul) { max-width: 38rem; }
+h1 { font: 600 2rem/1.15 var(--sans); letter-spacing: -0.01em; margin: 0 0 0.75rem; text-wrap: balance; }
+.lede { font-size: 1.2rem; line-height: 1.5; color: var(--muted); margin: 0 0 2rem; }
+h2 {
+  font: 600 1.0625rem var(--sans); margin: 3.25rem 0 0.75rem; padding-top: 0.75rem;
+  border-top: 1px solid var(--fg); text-wrap: balance;
+}
+p { margin: 0 0 1rem; }
+ol, ul { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.4rem; }
+code { font-family: var(--mono); font-size: 0.84em; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.15em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--igv); outline-offset: 2px; }
+.tablewrap { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; font: 0.85rem/1.4 var(--sans); }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 1.1rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+thead th { font-weight: 600; border-bottom: 1px solid var(--fg); }
+tbody th { font-weight: 600; white-space: nowrap; }
+td code { white-space: nowrap; }
+pre {
+  max-width: 50rem; margin: 0.5rem 0 1.25rem; padding: 0.8rem 0.9rem; overflow-x: auto;
+  font: 0.8rem/1.55 var(--mono); background: var(--box); border: 1px solid var(--rule); border-radius: 4px;
+}
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 2rem; margin-bottom: 0.9rem; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; font: 600 0.85rem var(--sans); color: var(--muted); }
+.end { font: 0.8rem var(--sans); color: var(--muted); margin-top: 3.5rem; max-width: 38rem; }
+</style>
+</head>
+<body>
+<main class="page">
+
+<h1>Trying geenee in Claude Code before production</h1>
+<p class="lede">Connect Claude Code on your own computer to a geenee you are not releasing yet, either the dev Deployment or geenee running on <code>localhost</code>. Then talk to it the way a user would.</p>
+
+<h2>When you need a model in the loop</h2>
+<p>The commands in <a href="geenee-addresses.html">geenee’s addresses</a> call tools directly, so no model is involved. Use them to check that a tool works. Some changes only show when a model reads geenee’s tool list and server instructions and decides what to call, such as the instructions in <code>src/instructions.ts</code>, tool names or tool descriptions. To try those you need a Host, and Claude Code is the quickest one: one command connects it, and it can reach <code>localhost</code>.</p>
+
+<h2>Pick a target</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th></th><th>Connector URL</th><th>What it runs</th><th>Use it when</th></tr></thead>
+  <tbody>
+    <tr><th>Local</th><td><code>http://localhost:5173/mcp</code></td><td>Your working tree, as you edit it. No deploy.</td><td>You are still changing things. This is the fastest loop.</td></tr>
+    <tr><th>dev</th><td><code>https://geenee-dev.3dg.io/mcp</code></td><td>Whatever was last deployed with <code>scripts/deploy-dev.sh</code>.</td><td>You want the deployed build checked before you tag it for production, or someone on another computer needs to see it.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Both forward to the <b>dev</b> Upstreams, so the Viewers are the dev igv, Juicebox and Spacewalk pages. Production is never touched.</p>
+
+<h2>Local: no deploy at all</h2>
+<ol class="steps">
+  <li>In the geenee repository, start geenee:
+<pre>npm run dev</pre>
+  It serves the Connector and the Workspace on <code>http://localhost:5173</code>. Leave it running.</li>
+  <li>In another terminal, connect Claude Code to it. The name <code>geenee-local</code> keeps it apart from the published Connector:
+<pre>claude mcp add --transport http geenee-local http://localhost:5173/mcp</pre></li>
+  <li>Start a <b>new</b> Claude Code session. A Host reads the tool list and the instructions when a conversation connects, so a session that was already open still sees the old ones.</li>
+  <li>If the geenee plugin is also installed, it connects Claude Code to production as well. Turn its server off for this session in <code>/mcp</code>, so that the model cannot pick a production tool.</li>
+  <li>Say “open geenee”. The Card’s links point at <code>localhost:5173</code>. Open the Workspace link in a browser, and the rest of the conversation drives it.</li>
+  <li>When you change the code, <code>npm run dev</code> picks the change up. Start a new Claude Code session to read changed instructions or tools.</li>
+</ol>
+
+<h2>dev: the build you are about to release</h2>
+<ol class="steps">
+  <li>Deploy the branch to dev:
+<pre>scripts/deploy-dev.sh</pre></li>
+  <li>Connect Claude Code to dev:
+<pre>claude mcp add --transport http geenee-dev https://geenee-dev.3dg.io/mcp</pre></li>
+  <li>As for local: start a new session, turn off the plugin’s production server in <code>/mcp</code>, and say “open geenee”. The Card’s links now point at <code>geenee-dev.3dg.io</code>.</li>
+  <li>To confirm which build you are talking to, open <a href="https://geenee-dev.3dg.io/versions"><code>https://geenee-dev.3dg.io/versions</code></a>. It names the branch and commit.</li>
+</ol>
+
+<h2>Check which geenee you are talking to</h2>
+<p>Look at the Card’s link. <code>localhost:5173</code> means local, <code>geenee-dev.3dg.io</code> means dev, and <code>geenee.3dg.io</code> means you are on production and the step that turns the plugin off was missed. <code>claude mcp list</code> shows every server Claude Code is connected to.</p>
+
+<h2>Clean up</h2>
+<pre>claude mcp remove geenee-local
+claude mcp remove geenee-dev</pre>
+<p>Stop <code>npm run dev</code> with Ctrl-C, and turn the plugin’s server back on in <code>/mcp</code>.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li><b>Only this computer can reach <code>localhost</code>.</b> A phone cannot use the Card’s QR code, and claude.ai or ChatGPT cannot connect without a tunnel. Use dev for those.</li>
+  <li><b>dev is one shared slot.</b> A deploy replaces it for everyone, so agree who is using it.</li>
+  <li><b>The Upstreams are shared too.</b> Local and dev both use the deployed dev Upstreams, so a change in igvjs-mcp, juicebox-mcp or spacewalk-mcp is tried on its own dev deploy, not here.</li>
+</ul>
+
+<p class="end">Written 6 December 2026, while trying the server instructions of #97 (ENCODE physical-modeling annotations). The local route was checked by running <code>npm run dev</code> and calling <code>open_geenee</code> through <code>localhost:5173/mcp</code>: the new instructions came back, and the Card linked to <code>localhost:5173</code>. The words used here are defined in <code>GLOSSARY.md</code>, and the Deployments in <a href="how-geenee-deploys.html">How geenee deploys</a>.</p>
+
+</main>
+</body>
+</html>
