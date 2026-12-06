@@ -52,6 +52,17 @@ svg .on { fill: var(--sw); }
 svg .row { fill: none; stroke: var(--igv); stroke-width: 1.5; }
 svg .col { fill: none; stroke: var(--sw); stroke-width: 1.5; }
 svg .lbl { fill: var(--fg); font-size: 12px; }
+figure.wide { max-width: 56rem; }
+svg .t { fill: var(--fg); font-size: 12px; }
+svg .m { font-family: var(--mono); white-space: pre; }
+svg .s { font-size: 11px; }
+svg .tier { fill: var(--fg); font-size: 12px; font-weight: 600; }
+svg .head { fill: var(--fg); font-size: 13px; font-weight: 600; }
+svg .k { fill: var(--sw); font-weight: 600; }
+svg .key { fill: var(--sw); }
+svg .tree { fill: none; stroke: var(--muted); stroke-width: 1; }
+svg .sep { stroke: var(--faint); stroke-width: 1; }
+svg .top { stroke: var(--fg); stroke-width: 1; }
 .end { font: 0.8rem var(--sans); color: var(--muted); margin-top: 3.5rem; max-width: 38rem; }
 </style>
 </head>
@@ -75,6 +86,71 @@ svg .lbl { fill: var(--fg); font-size: 12px; }
   <dd>In a CNDB file, one independent simulation run. A replica holds one chain per chromosome.</dd>
 </dl>
 <p>These are Spacewalk’s own terms, from its <code>CONTEXT.md</code>.</p>
+
+<h2>The two files, level by level</h2>
+<p>Both files are HDF5 and both nest the same way: ensemble, group, traces. Read across a row to compare a level. The chromosome, marked in green, sits at a different depth in each.</p>
+
+<figure class="wide">
+<svg viewBox="0 0 880 368" role="img" aria-label="The HDF5 tree of a .sw file beside that of a CNDB file, one row per Spacewalk level: ensemble, header, ensemble group, genomic extents, traces, one trace. In a .sw file the chromosome is inside the group, in the chr column of genomic_position/regions. In a CNDB file the chromosome is in the group's name, replica3_chr7, and genomic_position holds only starts and ends.">
+  <!-- column heads -->
+  <text x="140" y="22" text-anchor="end" class="s">Spacewalk’s term</text>
+  <text x="170" y="22" class="head">.sw file</text>
+  <text x="520" y="22" class="head">CNDB file</text>
+  <rect x="709" y="13" width="9" height="9" class="key"/>
+  <text x="723" y="22" class="s">where the chromosome is read</text>
+  <line x1="0" y1="34" x2="880" y2="34" class="top"/>
+
+  <!-- row separators -->
+  <g class="sep">
+    <line x1="0" y1="78" x2="880" y2="78"/>
+    <line x1="0" y1="128" x2="880" y2="128"/>
+    <line x1="0" y1="172" x2="880" y2="172"/>
+    <line x1="0" y1="232" x2="880" y2="232"/>
+    <line x1="0" y1="276" x2="880" y2="276"/>
+    <line x1="0" y1="330" x2="880" y2="330"/>
+  </g>
+
+  <!-- tier labels -->
+  <text x="140" y="62" text-anchor="end" class="tier">Ensemble</text>
+  <text x="140" y="100" text-anchor="end" class="tier">Header</text>
+  <text x="140" y="155" text-anchor="end" class="tier">Ensemble group</text>
+  <text x="140" y="200" text-anchor="end" class="tier">Genomic extents</text>
+  <text x="140" y="215" text-anchor="end" class="s">the locus</text>
+  <text x="140" y="257" text-anchor="end" class="tier">Traces</text>
+  <text x="140" y="300" text-anchor="end" class="tier">One trace</text>
+
+  <!-- .sw tree: x0 = 170 -->
+  <path class="tree" d="M175 67 V151 M175 96 H182 M175 151 H182 M193 156 V253 M193 196 H200 M193 253 H200 M211 258 V296 M211 296 H218"/>
+  <text x="170" y="62" class="t m">ensemble.sw</text>
+  <text x="188" y="100" class="t m">Header</text>
+  <text x="188" y="116" class="s">genome, point_type, …</text>
+  <text x="188" y="155" class="t m">&lt;name&gt;</text>
+  <text x="244" y="155" class="s">any name the author chose; often the only group</text>
+  <text x="206" y="200" class="t m">genomic_position/regions</text>
+  <text x="206" y="216" class="s"><tspan class="k">chr</tspan>, start, end per bead</text>
+  <text x="206" y="257" class="t m">spatial_position</text>
+  <text x="338" y="257" class="s m">t_0  t_1  t_2  …</text>
+  <text x="224" y="300" class="t">x, y, z per bead</text>
+  <text x="224" y="316" class="s">or region, x, y, z per point, for a point cloud</text>
+
+  <!-- CNDB tree: x0 = 520 -->
+  <path class="tree" d="M525 67 V151 M525 96 H532 M525 151 H532 M543 156 V346 M543 196 H550 M543 253 H550 M543 346 H550 M561 258 V296 M561 296 H568"/>
+  <text x="520" y="62" class="t m">ensemble.cndb</text>
+  <text x="538" y="100" class="t m">Header</text>
+  <text x="538" y="116" class="s">no genome, no chromosome</text>
+  <text x="538" y="155" class="t m">replica3_<tspan class="k">chr7</tspan></text>
+  <text x="646" y="155" class="s">one of 440: 20 replicas × chr1–22</text>
+  <text x="556" y="200" class="t m">genomic_position</text>
+  <text x="556" y="216" class="s">start, end per bead; no chromosome</text>
+  <text x="556" y="257" class="t m">spatial_position</text>
+  <text x="688" y="257" class="s m">1  2  3  …  9999</text>
+  <text x="574" y="300" class="t">x, y, z per bead</text>
+  <text x="574" y="316" class="s">always one point per bead</text>
+  <text x="556" y="350" class="t m">loops  time  types</text>
+  <text x="716" y="350" class="s">not read</text>
+</svg>
+<figcaption>The same three levels in both files. What differs is where the chromosome lives. A <code>.sw</code> group carries it in its data, so the group’s name can be anything. A CNDB group carries it only in its name, so the name has a fixed form and Spacewalk parses it. Traces are numbered <code>t_0</code> up in a <code>.sw</code> file and as frames from <code>1</code> in a CNDB file; trace <i>k</i> is frame <i>k</i>+1.</figcaption>
+</figure>
 
 <h2>In a <code>.sw</code> file: a subset over one region</h2>
 <p>A <code>.sw</code> file is HDF5. Every top-level entry except <code>Header</code> is an ensemble group, under whatever name the file’s author chose. Each group has its own <code>genomic_position</code> and its own traces, and Spacewalk takes the locus from the group it is showing.</p>
