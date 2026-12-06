@@ -9,6 +9,7 @@ geenee contains none of the tool sets. It is a Cloudflare Worker that **forwards
 - [`GLOSSARY.md`](GLOSSARY.md): the words used everywhere (Host, Connector, Upstream, Viewer, Workspace, Room, Card, Hand-off).
 - [How geenee works](docs/how-geenee-works.html): the parts, the wires between them, and what happens on a tool call.
 - [geenee's addresses](docs/geenee-addresses.html): every URL geenee serves, and every page a person meets.
+- [What an ensemble group is in a CNDB file](docs/cndb-ensemble-groups.html): how a CNDB group, one replica's model of one chromosome, differs from a `.sw` group, and why it carries Spacewalk's locus.
 - [geenee's Deployments](docs/deployments.html) and [How geenee deploys](docs/how-geenee-deploys.html): prod and dev, releasing, rolling back.
 - [`docs/adr/`](docs/adr/): the decisions that shape geenee. [`docs/research/`](docs/research/merging-igv-and-juicebox-mcp-servers.md): the research behind them.
 

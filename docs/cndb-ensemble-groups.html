@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What an ensemble group is in a CNDB file</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* The visual language of how-geenee-works.html: one 38rem reading column, tables across the page. Green for Spacewalk. */
+:root {
+  --bg: #f5f6f4; --box: #ffffff; --fg: #1b1d1c; --muted: #636966; --rule: #cdd2ce; --faint: #e4e7e3;
+  --sw: #2e7d4f; --igv: #2a5f9e;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151716; --box: #1e2120; --fg: #e5e7e4; --muted: #9aa19c; --rule: #3b403d; --faint: #2a2e2c; --sw: #6cc58f; --igv: #7fadea; color-scheme: dark; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 var(--serif); }
+.page {
+  max-width: 64rem; margin-inline: auto;
+  padding: 2.5rem max(16px, env(safe-area-inset-right, 0px)) 5rem max(16px, env(safe-area-inset-left, 0px));
+}
+.page :is(h1, h2, h3, p, ol, ul, dl) { max-width: 38rem; }
+h1 { font: 600 2rem/1.15 var(--sans); letter-spacing: -0.01em; margin: 0 0 0.75rem; text-wrap: balance; }
+.lede { font-size: 1.2rem; line-height: 1.5; color: var(--muted); margin: 0 0 2rem; }
+h2 {
+  font: 600 1.0625rem var(--sans); margin: 3.25rem 0 0.75rem; padding-top: 0.75rem;
+  border-top: 1px solid var(--fg); text-wrap: balance;
+}
+p { margin: 0 0 1rem; }
+ul { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.4rem; }
+code { font-family: var(--mono); font-size: 0.84em; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.15em; }
+a:hover { text-decoration-color: currentColor; }
+dl { margin: 0 0 1rem; }
+dt { font: 600 0.95rem var(--sans); margin-top: 0.75rem; }
+dd { margin: 0.1rem 0 0; }
+.tablewrap { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; font: 0.85rem/1.4 var(--sans); }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 1.1rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+thead th { font-weight: 600; border-bottom: 1px solid var(--fg); }
+tbody th { font-weight: 600; white-space: nowrap; }
+figure { margin: 1.5rem 0 2rem; max-width: 50rem; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font: 0.8rem/1.45 var(--sans); color: var(--muted); margin-top: 0.5rem; max-width: 38rem; }
+svg text { font-family: var(--sans); fill: var(--muted); }
+svg .cell { fill: var(--faint); }
+svg .on { fill: var(--sw); }
+svg .row { fill: none; stroke: var(--igv); stroke-width: 1.5; }
+svg .col { fill: none; stroke: var(--sw); stroke-width: 1.5; }
+svg .lbl { fill: var(--fg); font-size: 12px; }
+.end { font: 0.8rem var(--sans); color: var(--muted); margin-top: 3.5rem; max-width: 38rem; }
+</style>
+</head>
+<body>
+<main class="page">
+
+<h1>What an ensemble group is in a CNDB file</h1>
+<p class="lede">Both of Spacewalk’s formats split an ensemble into named groups. In a <code>.sw</code> file a group is a subset of traces over one region of the genome. In a CNDB file a group is one simulation run’s model of one chromosome. So the current group is no longer a detail of the view: it says where in the genome Spacewalk is.</p>
+
+<h2>The words</h2>
+<dl>
+  <dt>Ensemble</dt>
+  <dd>The traces loaded from one <code>.sw</code> or CNDB file.</dd>
+  <dt>Ensemble group</dt>
+  <dd>A named subset within an ensemble file. One group is current at a time, selected by its key.</dd>
+  <dt>Trace</dt>
+  <dd>One 3D path through the genome. A group holds many.</dd>
+  <dt>Locus</dt>
+  <dd>The genomic span the current ensemble group covers, as a whole.</dd>
+  <dt>Replica</dt>
+  <dd>In a CNDB file, one independent simulation run. A replica holds one chain per chromosome.</dd>
+</dl>
+<p>These are Spacewalk’s own terms, from its <code>CONTEXT.md</code>.</p>
+
+<h2>In a <code>.sw</code> file: a subset over one region</h2>
+<p>A <code>.sw</code> file is HDF5. Every top-level entry except <code>Header</code> is an ensemble group, under whatever name the file’s author chose. Each group has its own <code>genomic_position</code> and its own traces, and Spacewalk takes the locus from the group it is showing.</p>
+<p>In practice the groups of a <code>.sw</code> file cover the same region, so the locus is usually the span of the whole ensemble. Choosing another group changes which traces are drawn, not where in the genome they are. Many files hold just one group. With no group named, Spacewalk opens the file’s first.</p>
+
+<h2>In a CNDB file: one run’s model of one chromosome</h2>
+<p>A CNDB file, from the Nucleome Data Bank, is the format ENCODE uses for its simulated (“physical modeling”) ensembles. It is also HDF5, and each of its chains is an ensemble group, keyed by the chain’s name unchanged:</p>
+<p><code>replica&lt;N&gt;_chr&lt;C&gt;</code>, for example <code>replica3_chr7</code>: replica 3’s chain for chromosome 7.</p>
+<p>ENCODE’s files hold 20 replicas, each with chains for chr1 to chr22: 440 groups, each with thousands of frames, which become its traces. Three things follow from the shape:</p>
+<ul>
+  <li><b>The key has two parts.</b> A <code>.sw</code> key is just a name. A CNDB key holds a replica and a chromosome. That is why Spacewalk’s picker shows two dropdowns, Chromosome and then Replica, where a <code>.sw</code> file gets one list.</li>
+  <li><b>The chromosome comes from the key.</b> The file’s header names no chromosome and no genome. Spacewalk reads the chromosome from the <code>_chr&lt;C&gt;</code> in the key.</li>
+  <li><b>The default is chosen, not the file’s first.</b> With no group named, Spacewalk opens the lowest replica of the first chromosome in natural order (chr1, chr2, … chr22, X, Y).</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 820 318" role="img" aria-label="A CNDB ensemble as a grid: 20 replicas down the side, chromosomes 1 to 22 across. Each cell is one ensemble group. The current group, replica 3 on chromosome 7, is filled. Moving along its row, to another chromosome, changes the locus. Moving along its column, to another replica, keeps the locus.">
+  <text x="60" y="14" font-size="12">chromosome →</text>
+  <text x="40" y="34" font-size="12" text-anchor="end">replica</text><text x="40" y="48" font-size="12" text-anchor="end">↓</text>
+  <g id="grid"></g>
+  <script>
+    (function () {
+      const g = document.getElementById('grid'), ns = 'http://www.w3.org/2000/svg'
+      const x0 = 60, y0 = 26, w = 22, h = 10, gap = 2
+      const el = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); g.appendChild(e); return e }
+      for (let c = 1; c <= 22; c++) {
+        const t = el('text', { x: x0 + (c - 1) * (w + gap) + w / 2, y: y0 + 20 * (h + gap) + 14, 'text-anchor': 'middle', 'font-size': 10 })
+        t.textContent = c
+        for (let r = 1; r <= 20; r++) {
+          el('rect', { class: (r === 3 && c === 7) ? 'on' : 'cell', x: x0 + (c - 1) * (w + gap), y: y0 + (r - 1) * (h + gap), width: w, height: h })
+        }
+      }
+      el('rect', { class: 'row', x: x0 - 3, y: y0 + 2 * (h + gap) - 3, width: 22 * (w + gap) + 4, height: h + 6 })
+      el('rect', { class: 'col', x: x0 + 6 * (w + gap) - 3, y: y0 - 3, width: w + 6, height: 20 * (h + gap) + 4 })
+      const a = el('text', { class: 'lbl', x: x0 + 22 * (w + gap) + 10, y: y0 + 2 * (h + gap) + 9 })
+      a.textContent = 'along replica 3, the locus moves'
+      const b = el('text', { class: 'lbl', x: x0 + 6 * (w + gap) + w / 2, y: y0 + 20 * (h + gap) + 38, 'text-anchor': 'middle' })
+      b.textContent = 'down chr7, the locus stays'
+    })()
+  </script>
+</svg>
+<figcaption>An ENCODE CNDB ensemble as a grid of its 440 groups. The filled cell is <code>replica3_chr7</code>, the current group. Stepping to another chromosome moves the locus. Stepping to another replica keeps it and shows another simulation run of the same chromosome.</figcaption>
+</figure>
+
+<h2>Side by side</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th></th><th><code>.sw</code></th><th>CNDB</th></tr></thead>
+  <tbody>
+    <tr><th>A group is</th><td>A named subset of traces</td><td>One replica’s chain for one chromosome</td></tr>
+    <tr><th>Its key</th><td>Any name the author chose</td><td><code>replica&lt;N&gt;_chr&lt;C&gt;</code></td></tr>
+    <tr><th>How many</th><td>Often one, sometimes a few</td><td>ENCODE: 20 replicas × 22 chromosomes = 440</td></tr>
+    <tr><th>Groups differ by</th><td>Which traces, usually over the same region</td><td>Chromosome, and simulation run</td></tr>
+    <tr><th>The locus</th><td>Usually the whole ensemble’s span, whichever group is current</td><td>The current group’s chromosome</td></tr>
+    <tr><th>Changing group</th><td>Changes the structure, rarely where it is</td><td>A chromosome change moves the locus; a replica change keeps it</td></tr>
+    <tr><th>Default group</th><td>The file’s first</td><td>The lowest replica of the first chromosome</td></tr>
+    <tr><th>Picker</th><td>One list</td><td>Chromosome, then Replica</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>What follows</h2>
+<p>With a <code>.sw</code> file, the ensemble alone mostly tells you where Spacewalk is in the genome, and the group is a choice within that place. With a CNDB file, the ensemble only says which simulation you are looking at. Where in the genome you are takes the group too.</p>
+<ul>
+  <li><b>To know Spacewalk’s locus, know its current group.</b> For a CNDB, a state that names the ensemble but not its group doesn’t say which chromosome is on screen, and that includes the default group after a load.</li>
+  <li><b>To choose a group, know the groups.</b> The keys follow a pattern, but which replicas and chromosomes a file holds is the file’s to say.</li>
+  <li><b>The key is enough.</b> The chromosome is read from it, so nothing beyond the group key is needed to place a CNDB view on the genome.</li>
+  <li><b>Lining up other viewers means lining up with the group.</b> An ENCODE physical-modeling annotation pairs a CNDB with genome-wide companions: a simulated contact map and a subcompartment BED. The current group picks which chromosome of those companions belongs beside the 3D view, and that chromosome changes when the group does.</li>
+</ul>
+
+<p class="end">Written 6 December 2026 from Spacewalk’s <code>CONTEXT.md</code>, its <code>development-notes/cndb.md</code> and <code>src/datasource/SWBDatasource.js</code>. It lives in geenee for now. Spacewalk may be its better home.</p>
+
+</main>
+</body>
+</html>
