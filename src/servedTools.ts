@@ -2,6 +2,7 @@
  * The tools geenee serves for one Viewer, made from the tools its Upstream
  * lists. The names geenee serves are its own contract (ADR 0001).
  */
+import { CNDB_COMPANIONS } from './instructions.ts'
 import type { Tool, ToolResult } from './upstream.ts'
 
 export interface Viewer {
@@ -45,6 +46,12 @@ export interface Viewer {
    * where it is.
    */
   roomOpened?: { probe: string }
+  /**
+   * Text geenee adds to the descriptions of some of this Viewer's tools, keyed
+   * by the Upstream's name for each. It names tools by the names geenee serves.
+   * Descriptions reach the model in every Host; the server instructions do not.
+   */
+  addenda?: Record<string, string>
 }
 
 /** geenee's own tool: it opens the Workspace, and so every Viewer. */
@@ -105,6 +112,8 @@ export const SPACEWALK: Viewer = {
   },
   // Spacewalk's Room has a real opened state: its Upstream refuses every tool but open_viewer in a Room it never opened.
   roomOpened: { probe: 'read_viewer_count' },
+  // A CNDB loads, or its chromosome changes, only through these two.
+  addenda: { load_ensemble: CNDB_COMPANIONS, select_ensemble_group: CNDB_COMPANIONS },
 }
 
 /** A tool as geenee serves it, and the name its Upstream knows it by. */
@@ -177,6 +186,12 @@ export interface ServedTools {
   reply(result: ToolResult): ToolResult
 }
 
+/** A served tool's description: the Upstream's, then geenee's addendum to it, if either. */
+function describe(description: string | undefined, addendum: string | undefined): { description?: string } {
+  const parts = [description, addendum].filter((part) => part !== undefined)
+  return parts.length === 0 ? {} : { description: parts.join('\n\n') }
+}
+
 export function serveTools(viewer: Viewer, upstreamTools: Tool[]): ServedTools {
   const rename = renamer(viewer, upstreamTools)
   const tools = upstreamTools
@@ -185,7 +200,7 @@ export function serveTools(viewer: Viewer, upstreamTools: Tool[]): ServedTools {
       tool: {
         ...tool,
         name: servedName(viewer, tool.name),
-        ...(tool.description === undefined ? {} : { description: rename(tool.description) }),
+        ...describe(tool.description === undefined ? undefined : rename(tool.description), viewer.addenda?.[tool.name]),
         inputSchema: withRoomArgument(renameDescriptions(tool.inputSchema, rename)),
       },
       upstreamName: tool.name,
