@@ -69,7 +69,6 @@ scripts/deploy.sh prod-2026-11-12          # and release it</pre>
 
 <h2>Traps</h2>
 <ul>
-  <li><b>Don’t run <code>npm run deploy:prod</code> yourself.</b> It ships your working copy untested and untagged.</li>
   <li><b>dev is one shared slot.</b> A deploy replaces it for everyone, so agree who is using it.</li>
   <li><b>Renaming or removing the <code>Room</code> class</b> needs a new <code>[[migrations]]</code> entry in <code>wrangler.toml</code>.</li>
   <li><b>Moving a Deployment to a new address leaves the old Worker running.</b> In the same change, remove its custom domain in the Cloudflare dashboard, then <code>npx wrangler delete --name &lt;old-worker&gt;</code>. This deletes its Rooms and cannot be undone.</li>
