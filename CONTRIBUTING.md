@@ -80,8 +80,6 @@ Nothing deploys from CI. Each script deploys from a clean worktree, runs the typ
 | `npm run preview`     | Serve the built Worker and Workspace locally                         |
 | `npm run typecheck`   | Write the Worker's types from `wrangler.toml`, then type-check       |
 | `npm run test:run`    | Run every test once; `npm test` watches                              |
-| `npm run deploy:prod` | Build and deploy prod with no checks; use `scripts/deploy.sh` instead |
-| `npm run deploy:dev`  | Build and deploy dev with no checks; use `scripts/deploy-dev.sh` instead |
 
 ## Where things are
 

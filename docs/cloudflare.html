@@ -318,7 +318,7 @@ wrangler rollback --name geenee
 # which login and account you are using
 wrangler whoami</pre>
 
-<p>geenee is the one exception to <code>--env</code>. It builds with Cloudflare’s Vite plugin, which picks the environment at build time: <code>npm run deploy:prod</code> builds with <code>CLOUDFLARE_ENV=prod</code>, then runs a plain <code>wrangler deploy</code> of what was built. The Upstreams use <code>wrangler deploy --env prod</code>.</p>
+<p>geenee is the one exception to <code>--env</code>. It builds with Cloudflare’s Vite plugin, which picks the environment at build time: <code>scripts/deploy.sh</code> builds with <code>CLOUDFLARE_ENV=prod</code>, then runs a plain <code>wrangler deploy</code> of what was built. The Upstreams use <code>wrangler deploy --env prod</code>.</p>
 
 <p><code>wrangler rollback</code> is the emergency brake. It puts back the previous code, but not the repo, and not the tag. The proper rollback is to release the earlier tag, as <a href="deployments.html#rollback">geenee’s Deployments</a> describes.</p>
 
