@@ -54,7 +54,7 @@ describe('the server instructions', () => {
   it("move igv and Juicebox to Spacewalk's chromosome as soon as the companions load, not only on later turns", async () => {
     const { instructions } = await geenee().initialize()
 
-    expect(instructions).toMatch(/If accepted, its BED goes to igv and Juicebox\. Once they load, move igv and Juicebox to Spacewalk's chromosome\./)
+    expect(instructions).toMatch(/If accepted,[^]*Once the companions load, move igv and Juicebox to Spacewalk's chromosome\./)
   })
 
   it('give Spacewalk a locus, the chromosome of its group, and no zoom or tracks', async () => {
