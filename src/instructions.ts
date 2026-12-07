@@ -1,4 +1,12 @@
 /**
+ * What to do with the companions of an ENCODE CNDB. Some Hosts (ChatGPT) do not
+ * give the model the server instructions, so geenee also adds this to the
+ * descriptions of the Spacewalk tools that load a CNDB or change its chromosome
+ * (servedTools.ts): those reach the model in every Host.
+ */
+export const CNDB_COMPANIONS = `An ENCODE physical-modeling annotation holds a CNDB and its companions, a simulated .hic and a subcompartment BED. When its CNDB loads alone, offer its companions in one line, found with juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}. If accepted, its BED goes to igv and Juicebox. Once the companions load, move igv and Juicebox to Spacewalk's chromosome. While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show, a measured .hic too; read Spacewalk's state each turn. Following ends when Spacewalk loads another ensemble or no companion is shown.`
+
+/**
  * The server instructions: what the three Viewers are for, and how to treat a
  * request that fits more than one. The server cannot see the conversation, so
  * choosing a Viewer is the model's work, from tool names, descriptions and this text.
@@ -16,7 +24,7 @@ spacewalk_ tools drive the Spacewalk 3D viewer: 3D chromatin from .sw or .cndb e
 
 When a request names a viewer, or what only one shows, use its tools. A track (BED, bigWig, peaks) named without a viewer goes to igv. When a request fits more than one viewer ("zoom in", "go to MYC", "remove a track"), use the viewer this conversation last used that can do it, and ask which one is meant only when none of those has been used. Use several viewers only when asked or told here.
 
-An ENCODE physical-modeling annotation holds a CNDB and its companions, a simulated .hic and a subcompartment BED. When its CNDB loads alone, offer its companions in one line, found with juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}. If accepted, its BED goes to igv and Juicebox. Once the companions load, move igv and Juicebox to Spacewalk's chromosome. While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show, a measured .hic too; read Spacewalk's state each turn. Following ends when Spacewalk loads another ensemble or no companion is shown.
+${CNDB_COMPANIONS}
 
 A tool changes its own viewer only; the page shows the last one called until the user picks one with the IGV, Juicebox and Spacewalk tabs.
 

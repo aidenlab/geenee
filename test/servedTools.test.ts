@@ -3,7 +3,8 @@
  * made-up Upstream whose text names both.
  */
 import { describe, expect, it } from 'vitest'
-import { IGV, JUICEBOX, serveTools } from '../src/servedTools.ts'
+import { CNDB_COMPANIONS } from '../src/instructions.ts'
+import { IGV, JUICEBOX, SPACEWALK, serveTools } from '../src/servedTools.ts'
 import type { Tool } from '../src/upstream.ts'
 
 const UPSTREAM_TOOLS: Tool[] = [
@@ -44,5 +45,21 @@ describe("a Viewer's hidden tools", () => {
     expect(tools.map(({ tool }) => tool.name)).toEqual(['juicebox_create_shareable_url'])
     expect(tools[0].tool.description).toBe('Call open_geenee or open_geenee first.')
     expect(reply({ content: [{ type: 'text', text: 'Use join_room.' }] }).content[0].text).toBe('Use open_geenee.')
+  })
+})
+
+describe("the companions of an ENCODE CNDB", () => {
+  it("are told of in the descriptions of the Spacewalk tools that load a CNDB or change its chromosome, for Hosts that give the model no server instructions", () => {
+    const { tools } = serveTools(SPACEWALK, [
+      { name: 'load_ensemble', description: 'Loads an ensemble.', inputSchema: { type: 'object' } },
+      { name: 'select_ensemble_group', description: 'Selects a group.', inputSchema: { type: 'object' } },
+      { name: 'reset_camera', description: 'Frames the structure.', inputSchema: { type: 'object' } },
+    ])
+    const described = Object.fromEntries(tools.map(({ tool }) => [tool.name, tool.description]))
+
+    expect(described.spacewalk_load_ensemble).toBe(`Loads an ensemble.\n\n${CNDB_COMPANIONS}`)
+    expect(described.spacewalk_select_ensemble_group).toBe(`Selects a group.\n\n${CNDB_COMPANIONS}`)
+    expect(described.spacewalk_reset_camera).toBe('Frames the structure.')
+    expect(CNDB_COMPANIONS).toMatch(/CNDB loads alone, offer its companions in one line/)
   })
 })
