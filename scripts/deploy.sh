@@ -121,15 +121,16 @@ fi
 npm ci --no-audit --no-fund --loglevel=error
 npm run typecheck
 npm run test:run
-# deploy:<env> in package.json builds that environment of wrangler.toml (CLOUDFLARE_ENV), and
-# `wrangler deploy` then deploys what was built. The worktree is detached, so the version
-# (scripts/version.sh) takes its tag or branch from GEENEE_REF.
+# Build that environment of wrangler.toml (CLOUDFLARE_ENV), then `wrangler deploy` uploads what was
+# built. The worktree is detached, so the version (scripts/version.sh) takes its tag or branch from
+# GEENEE_REF.
 # HEAD names the branch checked out here, if there is one.
 GEENEE_REF="$REF"
 [[ "$REF" == HEAD ]] && GEENEE_REF="$(git -C "$REPO_ROOT" symbolic-ref --short -q HEAD || echo HEAD)"
 export GEENEE_REF
 version="$(scripts/version.sh)"
-npm run "deploy:$DEPLOYMENT"
+CLOUDFLARE_ENV="$DEPLOYMENT" VITE_VERSION="$version" npx vite build
+npx wrangler deploy
 
 # The version each Upstream reports, as the record of what this release was checked against: an
 # Upstream is reached by its address, not pinned, so it can be released again without geenee.
