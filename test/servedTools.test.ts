@@ -3,7 +3,7 @@
  * made-up Upstream whose text names both.
  */
 import { describe, expect, it } from 'vitest'
-import { CNDB_COMPANIONS, TRACK_COLORING } from '../src/instructions.ts'
+import { CNDB_COMPANIONS, COMPANION_REMOVAL, TRACK_COLORING } from '../src/instructions.ts'
 import { IGV, JUICEBOX, SPACEWALK, serveTools } from '../src/servedTools.ts'
 import type { Tool } from '../src/upstream.ts'
 
@@ -57,11 +57,27 @@ describe("the companions of an ENCODE CNDB", () => {
     ])
     const described = Object.fromEntries(tools.map(({ tool }) => [tool.name, tool.description]))
 
-    expect(described.spacewalk_load_ensemble).toBe(`Loads an ensemble.\n\n${CNDB_COMPANIONS}`)
+    expect(described.spacewalk_load_ensemble).toBe(`Loads an ensemble.\n\n${CNDB_COMPANIONS}\n\n${COMPANION_REMOVAL}`)
     expect(described.spacewalk_select_ensemble_group).toBe(`Selects a group.\n\n${CNDB_COMPANIONS}`)
     expect(described.spacewalk_reset_camera).toBe('Frames the structure.')
     expect(CNDB_COMPANIONS).toMatch(/CNDB loads alone, offer its companions in one line/)
     expect(CNDB_COMPANIONS).toMatch(/When Spacewalk loads another ensemble, remove only the previous CNDB's companions/)
+  })
+})
+
+describe("removing a previous CNDB's companions", () => {
+  it('says how each companion comes out, where only another ensemble loads', () => {
+    expect(COMPANION_REMOVAL).toContain('remove its BED from igv and Juicebox with igv_remove_track and juicebox_remove_track')
+    expect(COMPANION_REMOVAL).toContain('close the Juicebox panel showing its .hic with juicebox_close_panel')
+  })
+
+  it('promises no removal Juicebox cannot do: a map in the last panel stays, and the user is told so', () => {
+    expect(COMPANION_REMOVAL).toContain('When that is the last panel, the .hic stays: no Juicebox tool clears a map.')
+    expect(COMPANION_REMOVAL).toContain('Say in one line what was removed and what stays.')
+  })
+
+  it('leaves a measured .hic alone', () => {
+    expect(COMPANION_REMOVAL).toContain('Never remove a measured .hic.')
   })
 })
 
