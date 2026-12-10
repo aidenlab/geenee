@@ -112,13 +112,9 @@ export const SPACEWALK: Viewer = {
   },
   // Spacewalk's Room has a real opened state: its Upstream refuses every tool but open_viewer in a Room it never opened.
   roomOpened: { probe: 'read_viewer_count' },
-  // A CNDB loads, or its chromosome changes, only through load_ensemble and select_ensemble_group. Track coloring is
-  // offered once a CNDB's companions load, and done with set_track_coloring.
-  addenda: {
-    load_ensemble: `${CNDB_COMPANIONS}\n\n${TRACK_COLORING}`,
-    select_ensemble_group: CNDB_COMPANIONS,
-    set_track_coloring: TRACK_COLORING,
-  },
+  // A CNDB loads, or its chromosome changes, only through load_ensemble and select_ensemble_group. CNDB_COMPANIONS
+  // offers track coloring; set_track_coloring says how it is done.
+  addenda: { load_ensemble: CNDB_COMPANIONS, select_ensemble_group: CNDB_COMPANIONS, set_track_coloring: TRACK_COLORING },
 }
 
 /** A tool as geenee serves it, and the name its Upstream knows it by. */

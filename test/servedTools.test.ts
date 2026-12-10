@@ -57,7 +57,7 @@ describe("the companions of an ENCODE CNDB", () => {
     ])
     const described = Object.fromEntries(tools.map(({ tool }) => [tool.name, tool.description]))
 
-    expect(described.spacewalk_load_ensemble).toBe(`Loads an ensemble.\n\n${CNDB_COMPANIONS}\n\n${TRACK_COLORING}`)
+    expect(described.spacewalk_load_ensemble).toBe(`Loads an ensemble.\n\n${CNDB_COMPANIONS}`)
     expect(described.spacewalk_select_ensemble_group).toBe(`Selects a group.\n\n${CNDB_COMPANIONS}`)
     expect(described.spacewalk_reset_camera).toBe('Frames the structure.')
     expect(CNDB_COMPANIONS).toMatch(/CNDB loads alone, offer its companions in one line/)
@@ -74,10 +74,10 @@ describe('coloring a CNDB by its subcompartment BED', () => {
     return Object.fromEntries(tools.map(({ tool }) => [tool.name, tool.description]))
   }
 
-  it('is told of in the descriptions of the tools that load a CNDB and color it, for Hosts that give the model no server instructions', () => {
+  it('is offered where a CNDB loads, and told of on the tool that colors it, for Hosts that give the model no server instructions', () => {
     const { spacewalk_load_ensemble, spacewalk_set_track_coloring, spacewalk_clear_track_coloring } = described()
 
-    expect(spacewalk_load_ensemble).toContain(TRACK_COLORING)
+    expect(spacewalk_load_ensemble).toMatch(/Once the companions load, [^.]*offer to color the CNDB by its BED\./)
     expect(spacewalk_set_track_coloring).toBe(`Colors the structure from a track.\n\n${TRACK_COLORING}`)
     expect(spacewalk_clear_track_coloring).toBe('Clears track coloring.')
   })
