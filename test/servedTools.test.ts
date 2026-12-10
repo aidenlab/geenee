@@ -61,6 +61,7 @@ describe("the companions of an ENCODE CNDB", () => {
     expect(described.spacewalk_select_ensemble_group).toBe(`Selects a group.\n\n${CNDB_COMPANIONS}`)
     expect(described.spacewalk_reset_camera).toBe('Frames the structure.')
     expect(CNDB_COMPANIONS).toMatch(/CNDB loads alone, offer its companions in one line/)
+    expect(CNDB_COMPANIONS).toMatch(/When Spacewalk loads another ensemble, remove only the previous CNDB's companions/)
   })
 })
 
