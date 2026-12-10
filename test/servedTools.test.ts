@@ -74,10 +74,12 @@ describe('coloring a CNDB by its subcompartment BED', () => {
     return Object.fromEntries(tools.map(({ tool }) => [tool.name, tool.description]))
   }
 
-  it('is told of where a CNDB loads and on the tool that colors it, for Hosts that give the model no server instructions', () => {
-    expect(described().spacewalk_load_ensemble).toContain(TRACK_COLORING)
-    expect(described().spacewalk_set_track_coloring).toBe(`Colors the structure from a track.\n\n${TRACK_COLORING}`)
-    expect(described().spacewalk_clear_track_coloring).toBe('Clears track coloring.')
+  it('is told of in the descriptions of the tools that load a CNDB and color it, for Hosts that give the model no server instructions', () => {
+    const { spacewalk_load_ensemble, spacewalk_set_track_coloring, spacewalk_clear_track_coloring } = described()
+
+    expect(spacewalk_load_ensemble).toContain(TRACK_COLORING)
+    expect(spacewalk_set_track_coloring).toBe(`Colors the structure from a track.\n\n${TRACK_COLORING}`)
+    expect(spacewalk_clear_track_coloring).toBe('Clears track coloring.')
   })
 
   it('is offered in one line once the companions load, and done with the BED found by the same search', () => {
