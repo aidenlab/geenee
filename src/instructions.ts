@@ -4,7 +4,7 @@
  * descriptions of the Spacewalk tools that load a CNDB or change its chromosome
  * (servedTools.ts): those reach the model in every Host.
  */
-export const CNDB_COMPANIONS = `An ENCODE physical-modeling annotation holds a CNDB and companions: a simulated .hic and a subcompartment BED. When its CNDB loads alone, offer its companions in one line, found with juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}. If accepted, its BED goes to igv and Juicebox. Once the companions load, move igv and Juicebox to Spacewalk's chromosome and offer to color the CNDB by its BED. While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show, a measured .hic too; read Spacewalk's state each turn. When Spacewalk loads a different ensemble, remove only the previous CNDB's companions from igv and Juicebox (not a measured .hic); say so in one line. Reloading the same CNDB keeps them.`
+export const CNDB_COMPANIONS = `An ENCODE physical-modeling annotation holds a CNDB and companions: a simulated .hic and a subcompartment BED. When its CNDB loads alone, offer its companions in one line, found with juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}. If accepted, its BED goes to igv and Juicebox. Once the companions load, move igv and Juicebox to Spacewalk's chromosome and offer to color the CNDB by its BED. While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show, a measured .hic too; read Spacewalk's state each turn. When Spacewalk loads another ensemble, remove only the previous CNDB's companions from igv and Juicebox (not a measured .hic); say so in one line. Reloading the same CNDB keeps them.`
 
 /**
  * Coloring a CNDB from its subcompartment BED: the conversational counterpart
@@ -27,7 +27,7 @@ export const INSTRUCTIONS = `geenee shows three viewers on one page. Call open_g
 
 igv_ tools drive the igv genome browser: loci, genes, tracks, ENCODE and 4DN search.
 
-juicebox_ tools drive the Juicebox contact map viewer: .hic maps, normalization, color, panels, tracks, map search.
+juicebox_ tools drive the Juicebox contact map viewer: Hi-C maps (.hic), normalization, color, panels, tracks, map search.
 
 spacewalk_ tools drive the Spacewalk 3D viewer: .sw or .cndb chromatin ensembles, with no zoom or tracks; their locus is the chromosome of the group shown (replica3_chr7: chr7).
 
@@ -35,4 +35,4 @@ When a request names a viewer, or what only one shows, use its tools. A track (B
 
 ${CNDB_COMPANIONS}
 
-A tool changes its own viewer only; the page shows the last called, or last picked with the IGV, Juicebox and Spacewalk tabs.`
+A tool changes its own viewer only; the page shows the last one called or picked with the IGV, Juicebox and Spacewalk tabs.`

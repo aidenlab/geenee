@@ -65,7 +65,7 @@ describe('the server instructions', () => {
   it("remove the previous CNDB's companions, and only those, when Spacewalk loads a different ensemble, saying so in one line", async () => {
     const { instructions } = await geenee().initialize()
 
-    expect(instructions).toContain("When Spacewalk loads a different ensemble, remove only the previous CNDB's companions from igv and Juicebox (not a measured .hic); say so in one line.")
+    expect(instructions).toContain("When Spacewalk loads another ensemble, remove only the previous CNDB's companions from igv and Juicebox (not a measured .hic); say so in one line.")
     expect(instructions).toContain('Reloading the same CNDB keeps them')
   })
 
