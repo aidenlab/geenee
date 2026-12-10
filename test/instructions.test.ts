@@ -48,7 +48,6 @@ describe('the server instructions', () => {
     expect(instructions).toMatch(/While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show/)
     expect(instructions).toContain('replica3_chr7: chr7')
     expect(instructions).toContain("read Spacewalk's state each turn")
-    expect(instructions).toContain('ends when Spacewalk loads another ensemble or no companion is shown')
   })
 
   it("move igv and Juicebox to Spacewalk's chromosome as soon as the companions load, not only on later turns", async () => {
@@ -61,6 +60,13 @@ describe('the server instructions', () => {
     const { instructions } = await geenee().initialize()
 
     expect(instructions).toContain("Once the companions load, move igv and Juicebox to Spacewalk's chromosome and offer to color the CNDB by its BED.")
+  })
+
+  it("remove the previous CNDB's companions, and only those, when Spacewalk loads a different ensemble, saying so in one line", async () => {
+    const { instructions } = await geenee().initialize()
+
+    expect(instructions).toContain("When Spacewalk loads a different ensemble, remove only the previous CNDB's companions from igv and Juicebox (not a measured .hic); say so in one line.")
+    expect(instructions).toContain('Reloading the same CNDB keeps them')
   })
 
   it('give Spacewalk a locus, the chromosome of its group, and no zoom or tracks', async () => {
