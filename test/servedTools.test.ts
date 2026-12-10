@@ -3,7 +3,7 @@
  * made-up Upstream whose text names both.
  */
 import { describe, expect, it } from 'vitest'
-import { CNDB_COMPANIONS } from '../src/instructions.ts'
+import { CNDB_COMPANIONS, TRACK_COLORING } from '../src/instructions.ts'
 import { IGV, JUICEBOX, SPACEWALK, serveTools } from '../src/servedTools.ts'
 import type { Tool } from '../src/upstream.ts'
 
@@ -61,5 +61,41 @@ describe("the companions of an ENCODE CNDB", () => {
     expect(described.spacewalk_select_ensemble_group).toBe(`Selects a group.\n\n${CNDB_COMPANIONS}`)
     expect(described.spacewalk_reset_camera).toBe('Frames the structure.')
     expect(CNDB_COMPANIONS).toMatch(/CNDB loads alone, offer its companions in one line/)
+  })
+})
+
+describe('coloring a CNDB by its subcompartment BED', () => {
+  const described = () => {
+    const { tools } = serveTools(SPACEWALK, [
+      { name: 'load_ensemble', description: 'Loads an ensemble.', inputSchema: { type: 'object' } },
+      { name: 'set_track_coloring', description: 'Colors the structure from a track.', inputSchema: { type: 'object' } },
+      { name: 'clear_track_coloring', description: 'Clears track coloring.', inputSchema: { type: 'object' } },
+    ])
+    return Object.fromEntries(tools.map(({ tool }) => [tool.name, tool.description]))
+  }
+
+  it('is offered where a CNDB loads, and told of on the tool that colors it, for Hosts that give the model no server instructions', () => {
+    const { spacewalk_load_ensemble, spacewalk_set_track_coloring, spacewalk_clear_track_coloring } = described()
+
+    expect(spacewalk_load_ensemble).toMatch(/Once the companions load, [^.]*offer to color the CNDB by its BED\./)
+    expect(spacewalk_set_track_coloring).toBe(`Colors the structure from a track.\n\n${TRACK_COLORING}`)
+    expect(spacewalk_clear_track_coloring).toBe('Clears track coloring.')
+  })
+
+  it('is offered in one line once the companions load, and done with the BED found by the same search', () => {
+    expect(TRACK_COLORING).toMatch(/Once a CNDB's companions load, offer in one line to color the CNDB by its subcompartment BED\./)
+    expect(TRACK_COLORING).toMatch(/If accepted, call spacewalk_set_track_coloring with that BED's URL and name, from the search that found the companions\./)
+  })
+
+  it('is offered only for the companion BED, and done from another only when the user asks, naming it', () => {
+    expect(TRACK_COLORING).toContain('Offer only for that BED; color from any other BED only when the user asks, naming the track.')
+  })
+
+  it('is cleared, and the user told why, when the Viewer could not draw it', () => {
+    expect(TRACK_COLORING).toContain("If the reply says the Viewer couldn't draw it, call spacewalk_clear_track_coloring and tell the user why.")
+  })
+
+  it('ends with another ensemble or a color ramp picked on the Viewer, said only if asked', () => {
+    expect(TRACK_COLORING).toMatch(/ends when Spacewalk loads another ensemble or the user picks a color ramp on the Viewer; mention this only if asked\./)
   })
 })

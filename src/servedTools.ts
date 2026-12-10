@@ -2,7 +2,7 @@
  * The tools geenee serves for one Viewer, made from the tools its Upstream
  * lists. The names geenee serves are its own contract (ADR 0001).
  */
-import { CNDB_COMPANIONS } from './instructions.ts'
+import { CNDB_COMPANIONS, TRACK_COLORING } from './instructions.ts'
 import type { Tool, ToolResult } from './upstream.ts'
 
 export interface Viewer {
@@ -112,8 +112,9 @@ export const SPACEWALK: Viewer = {
   },
   // Spacewalk's Room has a real opened state: its Upstream refuses every tool but open_viewer in a Room it never opened.
   roomOpened: { probe: 'read_viewer_count' },
-  // A CNDB loads, or its chromosome changes, only through these two.
-  addenda: { load_ensemble: CNDB_COMPANIONS, select_ensemble_group: CNDB_COMPANIONS },
+  // A CNDB loads, or its chromosome changes, only through load_ensemble and select_ensemble_group. CNDB_COMPANIONS
+  // offers track coloring; set_track_coloring says how it is done.
+  addenda: { load_ensemble: CNDB_COMPANIONS, select_ensemble_group: CNDB_COMPANIONS, set_track_coloring: TRACK_COLORING },
 }
 
 /** A tool as geenee serves it, and the name its Upstream knows it by. */
