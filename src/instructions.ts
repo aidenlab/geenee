@@ -4,7 +4,16 @@
  * descriptions of the Spacewalk tools that load a CNDB or change its chromosome
  * (servedTools.ts): those reach the model in every Host.
  */
-export const CNDB_COMPANIONS = `An ENCODE physical-modeling annotation holds a CNDB and companions: a simulated .hic and a subcompartment BED. When its CNDB loads alone, offer its companions in one line, found with juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}. If accepted, its BED goes to igv and Juicebox. Once the companions load, move igv and Juicebox to Spacewalk's chromosome and offer to color the CNDB by its BED. While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show, a measured .hic too; read Spacewalk's state each turn. When Spacewalk loads another ensemble, remove only the previous CNDB's companions from igv and Juicebox (not a measured .hic); say so in one line. Reloading the same CNDB keeps them.`
+export const CNDB_COMPANIONS = `An ENCODE physical-modeling annotation holds a CNDB and companions: a simulated .hic and a subcompartment BED. When its CNDB loads alone, offer its companions in one line, found with juicebox_search_encode, type File, filters {"dataset":"/annotations/ENCSR…/"}. If accepted, its BED goes to igv and Juicebox. Once the companions load, move igv and Juicebox to Spacewalk's chromosome and offer to color the CNDB by its BED. While Spacewalk shows that CNDB and igv or Juicebox shows a companion, igv and Juicebox follow Spacewalk's chromosome with all they show, a measured .hic too; read Spacewalk's state each turn. When Spacewalk loads another ensemble, remove only the previous CNDB's companions, as spacewalk_load_ensemble says (not a measured .hic). Reloading the same CNDB keeps them.`
+
+/**
+ * How a previous CNDB's companions come out when Spacewalk loads another
+ * ensemble, added to the description of spacewalk_load_ensemble
+ * (servedTools.ts), as the server instructions have no room for it. No Juicebox
+ * tool clears a map, and close_panel cannot close the last panel, so a .hic in
+ * the last panel stays until aidenlab/juicebox-mcp#41 gives Juicebox a way.
+ */
+export const COMPANION_REMOVAL = `To remove a previous CNDB's companions: remove its BED from igv and Juicebox with igv_remove_track and juicebox_remove_track, and close the Juicebox panel showing its .hic with juicebox_close_panel. When that is the last panel, the .hic stays: no Juicebox tool clears a map. Never remove a measured .hic. Say in one line what was removed and what stays.`
 
 /**
  * Coloring a CNDB from its subcompartment BED: the conversational counterpart
