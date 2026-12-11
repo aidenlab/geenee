@@ -71,9 +71,13 @@ describe("removing a previous CNDB's companions", () => {
     expect(COMPANION_REMOVAL).toContain('close the Juicebox panel showing its .hic with juicebox_close_panel')
   })
 
-  it('promises no removal Juicebox cannot do: a map in the last panel stays, and the user is told so', () => {
-    expect(COMPANION_REMOVAL).toContain('When that is the last panel, the .hic stays: no Juicebox tool clears a map.')
-    expect(COMPANION_REMOVAL).toContain('Say in one line what was removed and what stays.')
+  it('unloads the .hic from the last panel, which cannot be closed, and leaves no map behind', () => {
+    expect(COMPANION_REMOVAL).toContain('When that is the last panel, unload its .hic with juicebox_unload_map instead.')
+    expect(COMPANION_REMOVAL).not.toMatch(/stays|no Juicebox tool clears a map/)
+  })
+
+  it('tells the user in one line what was removed', () => {
+    expect(COMPANION_REMOVAL).toContain('Say in one line what was removed.')
   })
 
   it('leaves a measured .hic alone', () => {
