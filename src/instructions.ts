@@ -9,11 +9,11 @@ export const CNDB_COMPANIONS = `An ENCODE physical-modeling annotation holds a C
 /**
  * How a previous CNDB's companions come out when Spacewalk loads another
  * ensemble, added to the description of spacewalk_load_ensemble
- * (servedTools.ts), as the server instructions have no room for it. No Juicebox
- * tool clears a map, and close_panel cannot close the last panel, so a .hic in
- * the last panel stays until aidenlab/juicebox-mcp#41 gives Juicebox a way.
+ * (servedTools.ts), as the server instructions have no room for it. Closing
+ * the companion's panel leaves no empty panel beside a measured map; the last
+ * panel cannot be closed, so there its map is unloaded instead.
  */
-export const COMPANION_REMOVAL = `To remove a previous CNDB's companions: remove its BED from igv and Juicebox with igv_remove_track and juicebox_remove_track, and close the Juicebox panel showing its .hic with juicebox_close_panel. When that is the last panel, the .hic stays: no Juicebox tool clears a map. Never remove a measured .hic. Say in one line what was removed and what stays.`
+export const COMPANION_REMOVAL = `To remove a previous CNDB's companions: remove its BED from igv and Juicebox with igv_remove_track and juicebox_remove_track, and close the Juicebox panel showing its .hic with juicebox_close_panel. When that is the last panel, unload its .hic with juicebox_unload_map instead. Never remove a measured .hic. Say in one line what was removed.`
 
 /**
  * Coloring a CNDB from its subcompartment BED: the conversational counterpart

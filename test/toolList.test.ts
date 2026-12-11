@@ -30,7 +30,7 @@ describe('the combined tool list', () => {
 
     expect(names.filter((name) => /open_viewer|get_juicebox_url|join_room/.test(name))).toEqual([])
     expect(names.filter((name) => name.startsWith('igv_'))).toHaveLength(13)
-    expect(names.filter((name) => name.startsWith('juicebox_'))).toHaveLength(31)
+    expect(names.filter((name) => name.startsWith('juicebox_'))).toHaveLength(33)
   })
 
   it("withholds igv's get_shareable_url, which nothing stands in for, and keeps Juicebox's create_shareable_url", async () => {

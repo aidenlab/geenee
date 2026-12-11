@@ -8,11 +8,11 @@ import { GEENEE, geenee, type Tool } from './connector.ts'
 const ROOM_ID = /^[0-9A-HJKMNP-TV-Z]{10}$/ // Crockford base32: no I, L, O, U
 
 describe('open_geenee', () => {
-  it('is listed first, making 57 tools with share_geenee and those of the three Upstreams', async () => {
+  it('is listed first, making 59 tools with share_geenee and those of the three Upstreams', async () => {
     const tools = await geenee().listTools()
 
     expect(tools[0].name).toBe('open_geenee')
-    expect(tools).toHaveLength(57)
+    expect(tools).toHaveLength(59)
   })
 
   it('takes room only to get the Workspace back beside the conversation, not to share the Room again', async () => {
